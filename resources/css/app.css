@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'DM Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Palet SIAP BPJSTK */
+    --color-primary-50: #f0f9ff;
+    --color-primary-100: #e0f2fe;
+    --color-primary-500: #0070c0;
+    --color-primary-600: #005596;  /* Biru Kepercayaan */
+    --color-primary-700: #004780;
+    --color-primary-900: #003560;
+
+    --color-brand-blue: #005596;
+    --color-brand-blue-dark: #003560;
+    --color-brand-blue-hover: #004173;
+    --color-brand-green: #009B4C;
+    --color-brand-green-dark: #007A3B;
+
+    --color-surface-white: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-surface-blue: #f0f9ff;
+    --color-surface-green: #f0fdf4;
+
+    --color-success: #009B4C;
+    --color-warning: #eab308;
+    --color-danger: #dc2626;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+/* Fokus keyboard jelas sesuai standar aksesibilitas WCAG AA */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+}
+
+/* Hilangkan panah bawaan <details> agar bisa memakai ikon sendiri (FAQ) */
+details > summary {
+    list-style: none;
+}
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Hormati preferensi pengurangan gerak sistem maupun tombol aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+html.a11y-reduce-motion {
+    scroll-behavior: auto;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+
+/* Mode font ramah disleksia */
+html.a11y-dyslexic body,
+html.a11y-dyslexic .font-heading {
+    font-family: 'Verdana', 'Tahoma', ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: 0.035em;
+    word-spacing: 0.1em;
+    line-height: 1.7;
+}
+
+/* Mode kontras tinggi */
+html.a11y-high-contrast body {
+    background-color: #ffffff !important;
+    color: #020617 !important;
+}
+
+html.a11y-high-contrast main section {
+    border-bottom: 1px solid #cbd5e1;
+}
+
+html.a11y-high-contrast main a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+html.a11y-high-contrast .shadow-xs,
+html.a11y-high-contrast .shadow-sm,
+html.a11y-high-contrast .shadow-md,
+html.a11y-high-contrast .shadow-lg {
+    border-color: #334155 !important;
+}
